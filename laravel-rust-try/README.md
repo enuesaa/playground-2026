@@ -8,6 +8,7 @@
 curl -fsSL https://laravel.com/install.sh | sh
 laravel --help
 laravel new example-app --rust
+laravel dev
 ```
 
 ## Links
