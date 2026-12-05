@@ -4,8 +4,7 @@
 - まあAWS Organizationで機能を制限するための仕組み
 - 確か記憶では拒否しかできないはず
 
-### 例
-パリリージョンの使用禁止
+### パリリージョンの使用禁止
 ```json
 {
   "Version": "2012-10-17",
@@ -31,3 +30,20 @@
 }
 ```
 https://dev.classmethod.jp/articles/scp-region-limit/
+
+### IAMユーザーの作成禁止
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyIAMUserCreation",
+      "Effect": "Deny",
+      "Action": [
+        "iam:CreateUser"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
