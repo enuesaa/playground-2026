@@ -3,6 +3,7 @@
 - 正式名称はサービスコントロールポリシー
 - まあAWS Organizationで機能を制限するための仕組み
 - 確か記憶では拒否しかできないはず
+- 管理アカウントにはポリシーが効かないらしい
 
 ### パリリージョンの使用禁止
 ```json
@@ -47,3 +48,6 @@ https://dev.classmethod.jp/articles/scp-region-limit/
   ]
 }
 ```
+
+## Links
+- https://dev.classmethod.jp/articles/re-introduction-2023-aws-organizations-scp/
