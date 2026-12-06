@@ -1,0 +1,10 @@
+# AWS Verified Access
+
+- 去年も触ったけどリトライ
+https://github.com/enuesaa/playground-2025/tree/main/aws-verified-access-try
+- エンドポイントが有効になるまで数十分くらいかかる
+- エンドポイントが有効になったらコンフィグファイルをダウンロードできるようになる
+  - のでそれを Connectivity Client のディレクトリにおく必要あり
+  - https://dev.classmethod.jp/articles/verified-access-zero-trust-resources-non-https-ga/
+  - https://qiita.com/iuliuschan/items/4d11c4d52aa174b0df9e
+- エンドポイントの裏に NLB をおける様子。節約するならそんな感じになりそう
