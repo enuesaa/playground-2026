@@ -28,7 +28,11 @@ findtime = 10m
 bantime = 10m
 EOF
 
-systemctl restart fail2ban
+### 構文チェック
+fail2ban-client -t
+
+### 設定の反映
+systemctl reload fail2ban
 ```
 
 チェック
@@ -99,7 +103,7 @@ bantime = 10m
 EOF
 
 echo a > /var/www/html/login
-systemctl restart fail2ban
+systemctl reload fail2ban
 ```
 
 パストラバーサルをブロック
@@ -118,6 +122,26 @@ filter = apache-attack
 logpath = /var/log/apache2/access.log
 maxretry = 1
 bantime = 10m
+EOF
+```
+
+レートリミット (5分で10回)
+```bash
+tee /etc/fail2ban/filter.d/apache-flood.conf <<'EOF'
+[Definition]
+failregex = ^<HOST> .* "[A-Z]+ .*" \d+ 
+ignoreregex =
+EOF
+
+tee -a /etc/fail2ban/jail.local <<'EOF'
+[apache-flood]
+enabled = true
+port = http,https
+filter = apache-flood
+logpath = /var/log/apache2/access.log
+maxretry = 10
+findtime = 10s
+bantime = 5m
 EOF
 ```
 
