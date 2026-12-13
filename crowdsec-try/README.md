@@ -87,5 +87,20 @@ labels:
 EOF
 ```
 
+POST リクエスト1回でブロックする
+```bash
+tee /etc/crowdsec/scenarios/http-post-block.yaml <<'EOF'
+type: trigger
+name: custom/http-post-block
+description: "POST request"
+filter: "evt.Meta.log_type == 'http_access-log' && evt.Meta.http_verb == 'POST'"
+groupby: evt.Meta.source_ip
+blackhole: 1m
+labels:
+  remediation: true
+  service: http
+EOF
+```
+
 ## Links
 - https://docs.crowdsec.net/u/getting_started/installation/linux/
