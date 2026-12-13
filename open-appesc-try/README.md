@@ -6,6 +6,7 @@
   - https://www.openappsec.io/pricing
 - `/etc/nginx/nginx.conf` の先頭に `load_module /usr/lib/nginx/modules/ngx_cp_attachment_module.so;` が記載される
   - https://docs.openappsec.io/deployment-and-upgrade/load-the-attachment-in-proxy-configuration
+- web ui もあるらしい
 
 ## Commands
 ```bash
