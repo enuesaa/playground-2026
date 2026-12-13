@@ -19,5 +19,10 @@ systemctl restart nginx
 open-appsec-ctl --list-policies
 ```
 
+- ブロックするには
+  - `/etc/cp/conf/local_policy.yaml` の `mode: detect-learn` を `mode: prevent-learn` へ。
+  - `open-appsec-ctl --apply-policy` で設定を反映するらしい
+  - https://docs.openappsec.io/how-to/configuration-and-learning/move-from-detect-to-prevent-in-k8s-with-many-ingress-rules
+
 ## Links
 - https://docs.openappsec.io/getting-started/start-with-linux/install-open-appsec-for-linux
