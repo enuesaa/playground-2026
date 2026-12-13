@@ -47,5 +47,37 @@ $ tail -f /var/log/fail2ban.log
 2026-12-13 06:04:22,090 fail2ban.actions        [2699]: NOTICE  [apache-404] Ban xx
 ```
 
+解除の方法
+```bash
+# 指定のjailから解除
+fail2ban-client set apache-404 unbanip <IP>
+
+# 全jailから解除
+fail2ban-client unban <IP>
+
+# 全員解除
+fail2ban-client unban --all
+```
+
+## フィルタ例
+apache-badbots
+```bash
+tee -a /etc/fail2ban/jail.local <<'EOF'
+[apache-badbots]
+enabled = true
+port = http,https
+filter = apache-badbots
+logpath = /var/log/apache2/access.log
+maxretry = 1
+bantime = 10m
+EOF
+
+### カスタムで対象のUAを追加
+tee /etc/fail2ban/filter.d/apache-badbots.local <<'EOF'
+[Definition]
+badbotscustom = ZmEu|zgrab
+EOF
+```
+
 ## Links
 - https://knowledge.sakura.ad.jp/7377/
