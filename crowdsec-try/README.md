@@ -35,6 +35,22 @@ cscli decisions list
 cscli decisions delete --all
 ```
 
+## シグナルを共有しない
+https://docs.crowdsec.net/docs/configuration/crowdsec_configuration/#sharing
+```bash
+tee /etc/crowdsec/config.yaml.local <<'EOF'
+api:
+  server:
+    online_client:
+      sharing: false
+EOF
+
+systemctl restart crowdsec
+
+### 確認
+cscli capi status
+```
+
 ## ルール
 404が3回でブロック
 ```bash
