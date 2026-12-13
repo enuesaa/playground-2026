@@ -72,5 +72,20 @@ cscli allowlists add myip <ip>
 cscli allowlists remove myip <ip>
 ```
 
+特定のパスにリクエストしたらブロックする
+```bash
+tee /etc/crowdsec/scenarios/http-blocked-path.yaml <<'EOF'
+type: trigger
+name: custom/http-blocked-path
+description: "Request to a blocked path"
+filter: "evt.Meta.log_type == 'http_access-log' && evt.Meta.http_path startsWith '/secret'"
+groupby: evt.Meta.source_ip
+blackhole: 1m
+labels:
+  remediation: true
+  service: http
+EOF
+```
+
 ## Links
 - https://docs.crowdsec.net/u/getting_started/installation/linux/
