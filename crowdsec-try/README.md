@@ -33,11 +33,9 @@ cscli decisions list
 
 ### ブロック解除
 cscli decisions delete --all
-```
 
-## シグナルを共有しない
-https://docs.crowdsec.net/docs/configuration/crowdsec_configuration/#sharing
-```bash
+### シグナルを共有しない
+### https://docs.crowdsec.net/docs/configuration/crowdsec_configuration/#sharing
 tee /etc/crowdsec/config.yaml.local <<'EOF'
 api:
   server:
@@ -46,8 +44,6 @@ api:
 EOF
 
 systemctl restart crowdsec
-
-### 確認
 cscli capi status
 ```
 
@@ -67,6 +63,13 @@ labels:
   remediation: true
   service: http
 EOF
+```
+
+IPアドレスをallowする
+```bash
+cscli allowlists create myip -d "my ip"
+cscli allowlists add myip <ip>
+cscli allowlists remove myip <ip>
 ```
 
 ## Links
