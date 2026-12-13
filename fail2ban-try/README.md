@@ -1,0 +1,51 @@
+# fail2ban
+
+- ウェブサーバーのログを見て怪しいリクエストを自動でブロックできる
+- 例えばレスポンスのステータス403が10分以内に3回あったらみたいな。
+- Apache や Nginx に対応
+
+## Commands
+構築
+```bash
+apt update
+apt install -y apache2 fail2ban
+
+### フィルタ設定
+tee /etc/fail2ban/filter.d/apache-404.conf <<'EOF'
+[Definition]
+failregex = ^<HOST> .* "[A-Z]+ .*" 404 
+ignoreregex =
+EOF
+
+tee /etc/fail2ban/jail.local <<'EOF'
+[apache-404]
+enabled = true
+port = http,https
+filter = apache-404
+logpath = /var/log/apache2/access.log
+maxretry = 3
+findtime = 10m
+bantime = 10m
+EOF
+
+systemctl restart fail2ban
+```
+
+チェック
+```bash
+### 実際のログファイルを見てマッチするリクエストの数を数えてくれる
+fail2ban-regex /var/log/apache2/access.log /etc/fail2ban/filter.d/apache-404.conf
+```
+
+ブロックする様子
+```bash
+$ tail -f /var/log/fail2ban.log
+2026-12-13 06:04:14,889 fail2ban.jail           [2699]: INFO    Jail 'apache-404' started
+2026-12-13 06:04:21,160 fail2ban.filter         [2699]: INFO    [apache-404] Found xx - 2026-12-13 06:04:21
+2026-12-13 06:04:21,545 fail2ban.filter         [2699]: INFO    [apache-404] Found xx - 2026-12-13 06:04:21
+2026-12-13 06:04:21,921 fail2ban.filter         [2699]: INFO    [apache-404] Found xx - 2026-12-13 06:04:21
+2026-12-13 06:04:22,090 fail2ban.actions        [2699]: NOTICE  [apache-404] Ban xx
+```
+
+## Links
+- https://knowledge.sakura.ad.jp/7377/
