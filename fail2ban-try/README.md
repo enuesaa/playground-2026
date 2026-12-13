@@ -79,5 +79,28 @@ badbotscustom = ZmEu|zgrab
 EOF
 ```
 
+特定のパスへのPOSTが連続で失敗したらブロック
+```bash
+tee /etc/fail2ban/filter.d/apache-login.conf <<'EOF'
+[Definition]
+failregex = ^<HOST> .* "POST /login\S* .*" (401|403|200) 
+ignoreregex =
+EOF
+
+tee -a /etc/fail2ban/jail.local <<'EOF'
+[apache-login]
+enabled = true
+port = http,https
+filter = apache-login
+logpath = /var/log/apache2/access.log
+maxretry = 3
+findtime = 10m
+bantime = 10m
+EOF
+
+echo a > /var/www/html/login
+systemctl restart fail2ban
+```
+
 ## Links
 - https://knowledge.sakura.ad.jp/7377/
