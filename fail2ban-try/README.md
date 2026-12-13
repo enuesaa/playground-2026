@@ -102,5 +102,24 @@ echo a > /var/www/html/login
 systemctl restart fail2ban
 ```
 
+パストラバーサルをブロック
+```bash
+tee /etc/fail2ban/filter.d/apache-attack.conf <<'EOF'
+[Definition]
+failregex = ^<HOST> .* "[A-Z]+ \S*(\.\./|%%2e%%2e|union(%%20|\+)select|<script|/etc/passwd|cmd\.exe)\S* .*" 
+ignoreregex =
+EOF
+
+tee -a /etc/fail2ban/jail.local <<'EOF'
+[apache-attack]
+enabled = true
+port = http,https
+filter = apache-attack
+logpath = /var/log/apache2/access.log
+maxretry = 1
+bantime = 10m
+EOF
+```
+
 ## Links
 - https://knowledge.sakura.ad.jp/7377/
