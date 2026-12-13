@@ -17,6 +17,9 @@
 - 実際にかけるとこんな感じのログインページ  
   <img src="login.png" width="300px" />
 - Cloudflare Zero Trust という製品群の中の1サービスという認識
+- Cloudflare Tunnel でアプリを中継してそこに Cloudflare Access をかけるのもできた
+  - 注意点として Cloudflare Tunnel とUIが統合されているわけではない
+  - Cloudflare Tunnel のセットアップをして、そのあと別に Access のアプリケーション作成（セルフホスト）をする必要がある
 
 ## Workers に Access による制限をかける
 
