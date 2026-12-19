@@ -1,6 +1,7 @@
 # Cloudflare Workers OIDC Binding
 
-- Cloudflare Workers で OIDC によるリクエストをできるようになった
+- Cloudflare Workers で OIDC によるワークロードIDフェデレーションをできるようになった
+  - http://blog.cloudflare.com/oidc-workers-bindings
 - 仕組みは GitHub Actions の場合と同じ
 - AWS IAM に Identity Provider を登録（Cloudflare）
 - AWS IAM Role を作成
