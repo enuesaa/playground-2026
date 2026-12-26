@@ -4,7 +4,8 @@
 - コードリポジトリスキャンってのが増えてた
   - https://dev.classmethod.jp/articles/amazon-inspector-code-security-shift-security-development/
   - GitHub へアプリを追加して、指定のリポジトリについて脆弱性をスキャンできる様子
-  - Push時やPR作成時に自動でスキャンできる
+  - PR作成時に自動でスキャンできる
+    <img src="./sample.png" width="300px" />
   - また修正PRも作ってくれる？らしい
   - オンデマンドスキャン（ボタンクリックでその場で）もできる
   - 依存ライブラリのチェックもそうだが静的アプリケーションセキュリティテスト(SAST)もしてくれるそう
