@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>ToDo</title>
+<form>
+  <label>タスク名 <input name="title" required></label>
+  <button>追加</button>
+</form>
+<ul></ul>
+<script>
+  const form = document.querySelector('form')
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const item = document.createElement('li')
+    item.textContent = form.elements.title.value
+    document.querySelector('ul').append(item)
+    form.reset()
+  })
+</script>
+</html>
